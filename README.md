@@ -1,12 +1,12 @@
 # Jimlan Consulting Group
 
-React + TypeScript website foundation with nine prerendered pages, two service divisions, responsive navigation, accessible inquiry UI, and an owner-only Sites review deployment.
+React + TypeScript website foundation with nine prerendered pages, two service divisions, responsive navigation, accessible inquiry UI, and configuration for an owner-only Sites review deployment. Deployment is not yet completed.
 
 ## Current stage
 
 This is a **private review build**, not an approved public website. Forms validate synthetic entries locally and explicitly do not save or send messages. A public-build command is intentionally blocked until reviewed content, legal pages, disclosures, delivery infrastructure, and release verification are implemented.
 
-This GitHub repository is public and contains application code only. The source PDF, internal approval checklist, credentials, and unapproved page manuscripts are not committed here. The separate owner-private Sites source repository contains the manuscript subset required to reproduce its private deployment. GitHub pushes do not automatically deploy the Site.
+This GitHub repository is public and contains application code only. The source PDF, internal approval checklist, credentials, and unapproved page manuscripts are not committed here. A future owner-private Sites source checkout will need the manuscript subset required to reproduce the private build. GitHub pushes do not automatically deploy the Site.
 
 ## Develop with real content
 
@@ -28,7 +28,11 @@ npm run build
 npm run preview
 ```
 
-`build` compiles the private content, checks TypeScript, bundles React, prerenders the nine routes and a 404, and checks the output for internal documents and editorial instructions. `preview` binds to loopback at port 4173. The protected deployment remains noindex and has no public sitemap. `npm run build:public` fails by design at this stage.
+`build` compiles the private content, checks TypeScript, bundles React, prerenders the nine routes and a 404, and checks the output for internal documents and editorial instructions. `preview` binds to loopback at port 4173. The private-review output is noindex and has no public sitemap. `npm run build:public` fails by design at this stage.
+
+## GitHub deployment testing
+
+The included GitHub Actions workflow checks the code using synthetic content; it does not deploy GitHub Pages. A fresh clone requires either the private manuscript inputs or `JIMLAN_USE_FIXTURE=1` to build. The current root-relative URLs assume hosting at the domain root. Hosting under a project path such as `/jimlan-consulting/` requires a base-path update for links, assets, and prerendered routes before deployment. No GitHub Pages deployment workflow is configured yet.
 
 ## Routes
 
