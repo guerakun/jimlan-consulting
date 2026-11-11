@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.sites-runtime/
+.sites-checkout*/
+.private/
+src/content/generated/
+review/*.json
+!review/approvals.example.json
+*.log
+*.zip
+*.pdf
+.DS_Store
