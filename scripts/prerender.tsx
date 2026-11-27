@@ -16,5 +16,8 @@ for (const route of [...routes,{id:'not-found',path:'/404',label:'Page not found
   fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,html);
 }
 fs.writeFileSync('dist/robots.txt','User-agent: *\nDisallow: /\n');
+// Old bookmarks retain the reviewed insurance page; canonical and navigation use the new URL.
+fs.mkdirSync('dist/financial-insurance',{recursive:true});
+fs.copyFileSync('dist/insurance-services/index.html','dist/financial-insurance/index.html');
 fs.writeFileSync('dist/_headers','/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
 console.log('Prerendered all nine pages and 404. Private review is unindexed.');

@@ -9,7 +9,7 @@ for (const file of walk('dist')) {
   for(const forbidden of ['Pre-publication checklist for the designer','Required plan-specific and third-party marketing disclosures must be added following compliance review','Suggested Website Contact Form','INTERNAL ONLY','evidenceRef']) if(text.includes(forbidden)) throw new Error(`Internal text in output: ${file}: ${forbidden}`);
 }
 for(const id of pageIds) {
-  const html=fs.readFileSync(path.join('dist',id==='home'?'':id,'index.html'),'utf8');
+  const html=fs.readFileSync(path.join('dist',id==='home'?'':id==='financial-insurance'?'insurance-services':id,'index.html'),'utf8');
   if((html.match(/<h1(?: |>|\n)/g)||[]).length!==1) throw new Error(`H1 problem: ${id}`);
   if(!html.includes('noindex, nofollow')||!html.includes('PRIVATE WEBSITE REVIEW')) throw new Error(`Missing private review indicators: ${id}`);
 }

@@ -1,6 +1,9 @@
 import { useRef } from 'react';
 import { routes } from '../../app/routes';
 import { Arrow } from '../ui/Arrow';
+function MenuChevron() {
+  return <svg className="menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>;
+}
 export function Wordmark() {
   return <a href="/" className="wordmark" aria-label="Jimlan Consulting Group, Home"><span>JIMLAN<span className="wordmark-dot">.</span></span><small>CONSULTING GROUP</small></a>;
 }
@@ -14,8 +17,8 @@ export function Header({path}: {path:string}) {
   <header className="site-header"><div className="container header-inner"><Wordmark/>
     <nav className="desktop-nav" aria-label="Main navigation" onKeyDown={closeMenus}>
       {link('home')}{link('about-us')}
-      <div className="nav-group">{link('business-consulting')}<details><summary aria-label="More Business Consulting pages"><span aria-hidden="true">⌄</span></summary><div className="nav-dropdown">{link('industry-experience')}{link('data-analytics')}</div></details></div>
-      <div className="nav-group">{link('financial-insurance')}<details><summary aria-label="More Financial and Insurance pages"><span aria-hidden="true">⌄</span></summary><div className="nav-dropdown">{link('medicare')}</div></details></div>
+      <div className="nav-group">{link('business-consulting')}<details><summary aria-label="More Business Consulting pages"><MenuChevron/></summary><div className="nav-dropdown">{link('industry-experience')}{link('data-analytics')}</div></details></div>
+      <div className="nav-group">{link('financial-insurance')}<details><summary aria-label="More Insurance pages"><MenuChevron/></summary><div className="nav-dropdown">{link('medicare')}</div></details></div>
       {link('why-jimlan')}<a href="/contact" className="header-contact" aria-current={path==='/contact'?'page':undefined}>Contact Us <Arrow diagonal/></a>
     </nav>
     <button className="menu-toggle" onClick={()=>dialog.current?.showModal()} aria-label="Open navigation menu"><span/> <span/></button>

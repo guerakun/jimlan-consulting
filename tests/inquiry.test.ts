@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { queryIntent, validateInquiry, emptyInquiry } from '../src/lib/inquiry';
 test('service prefill rejects unknown, repeated, and injected query values',()=>{
   assert.equal(queryIntent('?service=medicare').service,'medicare');
+  assert.equal(queryIntent('?service=insurance').service,'insurance');
+  assert.equal(queryIntent('?service=financial-insurance').service,'insurance');
+  assert.equal(queryIntent('?service=financial-insurance&service=insurance').service,'');
   for(const query of ['?service=medicare&service=other','?service=%3Cscript%3E','?service=bogus'])assert.equal(queryIntent(query).service,'');
   assert.equal(queryIntent('?intent=consultation&intent=other').consultation,false);
 });

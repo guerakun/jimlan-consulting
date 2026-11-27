@@ -1,0 +1,82 @@
+/* Reading sizes use rem so browser font preferences can enlarge the content.
+   20px editorial copy / 18px card copy / 16px controls at the default root size. */
+:root{
+  --reading-body:1.25rem;
+  --reading-card:1.125rem;
+  --reading-control:1rem;
+  --reading-small:.875rem;
+  --reading-label:.875rem;
+}
+.desktop-nav,body:has(.landing-page) .desktop-nav{font-size:var(--reading-control);font-weight:600;line-height:1.5;gap:24px}
+.nav-group summary{height:44px;line-height:1}
+.menu-chevron{display:block;transition:transform .15s}
+.nav-group details[open] .menu-chevron{transform:rotate(180deg)}
+.wordmark{flex-shrink:0}
+.wordmark small{font-size:.625rem;letter-spacing:.2em}
+.nav-dropdown{min-width:280px}
+.nav-dropdown a{font-size:var(--reading-control);white-space:normal}
+.mobile-dialog nav a{font-size:1.25rem;line-height:1.5}
+.mobile-dialog nav a.nested-link{font-size:1.125rem}
+.review-strip{font-size:.75rem;line-height:1.5}
+.button,.text-link,.landing-page .button,.landing-page .text-link,.photo-hero .button{font-size:var(--reading-control);line-height:1.5}
+.landing-page h1,.landing-page h2{letter-spacing:-.03em}
+.landing-page .eyebrow,.photo-hero .eyebrow{font-size:var(--reading-label);line-height:1.5;letter-spacing:.09em}
+.photo-hero-subtitle,.introduction-detail p,.editorial-copy>p:not(.eyebrow),.people-copy{font-size:var(--reading-body);line-height:1.6;font-weight:450}
+.photo-hero-subtitle{max-width:460px}
+.introduction-detail p{max-width:65ch}
+.editorial-copy>p:not(.eyebrow){max-width:52ch}
+.editorial-copy>p.division-note{font-size:var(--reading-card);max-width:34ch}
+.service-tile h3{font-size:1.5rem;line-height:1.35;letter-spacing:-.015em;font-weight:550}
+.service-tile p,.landing-principles p{font-size:var(--reading-card);line-height:1.6;font-weight:450}
+.division-heading h2{font-size:3rem;line-height:1.15}
+.landing-difference h2{font-size:2.5rem;line-height:1.2}
+.division-bridge small{font-size:.75rem;line-height:1.5;letter-spacing:.09em}
+.division-bridge strong{font-size:1.5rem;line-height:1.4}
+.editorial-photo figcaption{font-size:var(--reading-small);line-height:1.5;background:#102743ed}
+.founder-signature{flex-wrap:wrap}
+.founder-signature p{font-size:var(--reading-card)}
+.founder-signature span{font-size:var(--reading-small);line-height:1.5}
+.hero-scroll{font-size:var(--reading-small)}
+.photo-credit{font-size:.75rem;line-height:1.5;background:#102743ed}
+.closing-location,.imagery-note{font-size:var(--reading-small);line-height:1.6}
+.footer-brand p,.footer-brand>a:not(.wordmark),.footer-grid nav a{font-size:var(--reading-control);line-height:1.6}
+.footer-grid nav h2{font-size:var(--reading-control);line-height:1.5}
+.footer-manuscript,.footer-bottom{font-size:var(--reading-small);line-height:1.6}
+.footer-grid nav a{min-height:44px}
+.footer-grid>*{min-width:0}
+/* Shared inner-page reading improvements, without changing their architecture. */
+.article-copy,.about-description,.mission-grid p,.founder p,.network-section p{font-size:var(--reading-card);line-height:1.65}
+.service-list li,.founder .service-list li{font-size:var(--reading-card);line-height:1.6}
+.article-aside nav a{font-size:var(--reading-control);line-height:1.5}
+.breadcrumbs,.disclosure{font-size:var(--reading-small);line-height:1.6}
+.disclosure{font-size:var(--reading-control)}
+/* Change to the roomy menu before the larger navigation labels become cramped. */
+@media(max-width:1350px){.desktop-nav{display:none}.menu-toggle{display:flex}}
+@media(max-width:1000px){
+  .service-tiles{grid-template-columns:1fr}
+  .service-tile{padding:32px}
+  .service-tile p{max-width:65ch}
+  .editorial-row{grid-template-columns:1fr;gap:48px}
+  .editorial-copy{max-width:680px}
+  .business-collage{max-width:600px;width:100%}
+  .family-photo{max-width:520px;width:100%;justify-self:center}
+}
+@media(max-width:650px){
+  :root{--reading-body:1.125rem;--reading-label:.75rem}
+  .photo-hero-subtitle{max-width:100%}
+  .photo-hero .eyebrow{max-width:30ch}
+  .photo-credit{top:348px;right:24px;left:24px;text-align:right;width:fit-content;margin-left:auto}
+  .hero-photo-frame{height:280px}
+  .industry-photo{min-width:160px}
+  .editorial-photo figcaption{left:8px;right:8px;padding:8px}
+  .service-tile{padding:24px}
+  .service-tile h3{font-size:1.375rem}
+  .division-heading h2,.landing-difference h2{font-size:2.25rem}
+  .division-bridge strong{font-size:1.25rem}
+  .introduction-detail{gap:24px}
+  .introduction-detail a{white-space:normal}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-brand{grid-column:auto}
+  .landing-people{grid-template-columns:1fr}
+  .landing-principles{grid-template-columns:1fr}
+}

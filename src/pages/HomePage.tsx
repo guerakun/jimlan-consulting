@@ -1,14 +1,113 @@
+import { useEffect, useRef } from 'react';
 import type { Page } from '../content/types';
 import { Cta } from '../components/ui/Cta';
 import { Arrow } from '../components/ui/Arrow';
+
+const businessServices = [
+  { title: 'Sales, operations & business growth', description: 'Practical support for sales development, supply chain, procurement, and operational improvement.' },
+  { title: 'Data analytics & business intelligence', description: 'Turn business data into meaningful insight to support planning and informed decisions.' },
+  { title: 'Specialized industry experience', description: 'Explore experience in pharmaceutical and healthcare industries, industrial operations, and AI data-center cooling.' },
+];
+const financialServices = [
+  { title: 'Insurance education & protection', description: 'Understand insurance needs, coverage options, policy terms, and family protection.' },
+  { title: 'Annuities & retirement protection', description: 'Understand protection needs and insurance-based retirement options through appropriately licensed and authorized professionals.' },
+  { title: 'Medicare education & guidance', description: 'Explore Medicare education and coverage guidance, subject to applicable certification, carrier appointment, and authorization requirements.' },
+];
+function ServiceCards({services}: {services: typeof businessServices}) {
+  return <div className="service-tiles">{services.map(service=><article className="service-tile" key={service.title}><h3>{service.title}</h3><p>{service.description}</p></article>)}</div>;
+}
+
 export function HomePage({page}: {page:Page}) {
+  const root = useRef<HTMLDivElement>(null);
   const text=(n:number)=>page.blocks[n-1]?.text||'';
-  return <>
-    <section className="home-hero"><div className="container home-hero-grid"><div className="hero-main"><p className="eyebrow"><span className="short-line"/>ONE GROUP. DIVERSE EXPERTISE.</p><h1>{text(3)}</h1><p className="hero-intro">{text(4)}</p><Cta/><p className="hero-caption">{text(2)}</p></div>
-    <div className="hero-panel"><div className="panel-orbit" aria-hidden="true"/><p className="eyebrow">THE JIMLAN ADVANTAGE</p><p className="panel-statement">The right expertise.<br/><em>For your next step.</em></p><div className="panel-divisions"><a href="/business-consulting"><span className="panel-number">01</span><span>Business<br/>Consulting</span><Arrow diagonal/></a><a href="/financial-insurance"><span className="panel-number">02</span><span>Financial &<br/>Insurance Services</span><Arrow diagonal/></a></div><div className="panel-bottom"><span>BUFFALO, NEW YORK</span><span>PERSONAL ATTENTION</span></div></div></div></section>
-    <section className="division-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">TWO PATHS. ONE COMMITMENT.</p><h2>{text(8)}</h2></div><p>One multidisciplinary group,<br/>centered on your needs.</p></div><div className="division-grid"><article className="division-card"><div className="division-top"><span className="division-number">01 / BUSINESS</span><span className="line-icon business-icon" aria-hidden="true"/></div><h3>{text(9)}</h3><p>{text(10)}</p><Cta label="Explore Business Services" secondary/></article><article className="division-card financial-card"><div className="division-top"><span className="division-number">02 / FINANCIAL & INSURANCE</span><span className="line-icon financial-icon" aria-hidden="true"/></div><h3>{text(11)}</h3><p>{text(12)}</p><Cta label="Explore Financial & Insurance Services" secondary/></article></div></div></section>
-    <section className="intro-section"><div className="container intro-grid"><div><p className="eyebrow">EXPERIENCE, WITH PURPOSE</p><h2>{text(6)}</h2><a className="text-link" href="/about-us">Meet the people behind Jimlan <Arrow/></a></div><div className="intro-copy"><p>{text(5)}</p><p>{text(7)}</p></div></div></section>
-    <section className="why-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">OUR COMMITMENT TO YOU</p><h2>{text(13)}</h2></div><a className="text-link" href="/why-jimlan">Discover our approach <Arrow/></a></div><div className="why-grid">{[14,15,16,17].map((n,i)=><div className="why-item" key={n}><span>0{i+1}</span><p>{text(n)}</p></div>)}</div></div></section>
-    <section className="closing-section"><div className="container"><p className="eyebrow">LET’S START WITH YOUR GOALS</p><h2>{text(18)}</h2><Cta/></div></section>
-  </>;
+  useEffect(() => {
+    const element = root.current;
+    if (!element || !('IntersectionObserver' in window)) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let observer: IntersectionObserver | undefined;
+    const configure = () => {
+      observer?.disconnect();
+      element.querySelectorAll('.reveal-pending').forEach(node=>node.classList.remove('reveal-pending'));
+      if (reduced.matches) return;
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            observer?.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.08});
+      element.querySelectorAll<HTMLElement>('[data-reveal]').forEach(node => {
+        // Never hide content already on screen, including direct anchor landings.
+        if (node.getBoundingClientRect().top > window.innerHeight) {
+          node.classList.add('reveal-pending');
+          observer?.observe(node);
+        }
+      });
+    };
+    configure();
+    reduced.addEventListener('change',configure);
+    return () => {observer?.disconnect();reduced.removeEventListener('change',configure);};
+  },[]);
+  return <div className="landing-page" ref={root}>
+    <section className="photo-hero" aria-labelledby="home-title">
+      <div className="hero-photo-frame"><img className="photo-hero-image" src="/images/jimlan-founders-buffalo-banner-v1.png" width="1672" height="941" fetchPriority="high" alt="AI-generated portrait of founders James Bessing and Lailani Bessing in Buffalo Bills attire at the Buffalo waterfront, based on their photographs."/></div>
+      <div className="photo-hero-shade"/>
+      <div className="container photo-hero-content">
+        <p className="eyebrow">JIMLAN CONSULTING GROUP · BUFFALO, NEW YORK</p>
+        <h1 id="home-title">Experienced<br/>Professionals.<br/><span>Tailored Solutions.</span><br/>Lasting Results.</h1>
+        <p className="photo-hero-subtitle">{text(3)}</p>
+        <Cta/>
+      </div>
+      <a className="hero-scroll" href="#our-divisions"><span>Explore our expertise</span><span aria-hidden="true">↓</span></a>
+      <p className="photo-credit">AI-generated portrait · Jimlan founders</p>
+    </section>
+
+    <nav className="division-bridge container" aria-label="Our two service divisions">
+      <a href="#business"><span><small>FOR YOUR BUSINESS</small><strong>Business Consulting</strong></span><Arrow diagonal/></a>
+      <a href="#insurance"><span><small>FOR YOUR LIFE & FUTURE</small><strong>Insurance Services</strong></span><Arrow diagonal/></a>
+    </nav>
+
+    <section className="landing-introduction container" data-reveal>
+      <p className="eyebrow">ONE GROUP. DIVERSE EXPERTISE.</p>
+      <h2 className="statement-heading">Our greatest strength is connecting <span>the right expertise</span> with your unique needs.</h2>
+      <div className="introduction-detail"><p>{text(4)}</p><a className="text-link" href="/about-us">Get to know Jimlan <Arrow/></a></div>
+    </section>
+
+    <section className="business-section" id="our-divisions" aria-labelledby="division-title">
+      <div className="container">
+        <div className="division-heading" data-reveal><p className="eyebrow">EXPERTISE THAT FITS YOUR NEEDS</p><h2 id="division-title">{text(8)}</h2></div>
+        <div className="editorial-row" id="business">
+          <div className="business-collage" data-reveal>
+            <figure className="editorial-photo business-photo"><img className="parallax-image" src="/images/jimlan-founders-business-consulting-v1.png" width="1448" height="1086" loading="lazy" decoding="async" alt="AI-generated scene of founders James and Lailani Bessing reviewing operations plans in an industrial workspace, based on their photographs."/></figure>
+            <figure className="editorial-photo industry-photo"><img className="parallax-image" src="/images/industry-editorial-v1.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Illustrative data center cooling infrastructure."/><figcaption>Industry perspective.</figcaption></figure>
+          </div>
+          <div className="editorial-copy" data-reveal><p className="eyebrow">BUSINESS CONSULTING</p><h2>Business growth.<br/>Operational excellence.</h2><p>{text(10)}</p><p className="division-note">From business development to the details of daily operations.</p></div>
+        </div>
+        <ServiceCards services={businessServices}/>
+      </div>
+    </section>
+
+    <section className="financial-section" id="insurance" aria-labelledby="financial-title"><span id="financial" aria-hidden="true"/><div className="container">
+      <div className="editorial-row financial-row">
+        <div className="editorial-copy" data-reveal><p className="eyebrow">INSURANCE SERVICES</p><h2 id="financial-title">Your life.<br/>Your priorities.<br/><span>Your next chapter.</span></h2><p>{text(12)}</p></div>
+        <figure className="editorial-photo family-photo" data-reveal><img className="parallax-image" src="/images/jimlan-founders-financial-insurance-v1.png" width="1122" height="1402" loading="lazy" decoding="async" alt="AI-generated scene of founders James and Lailani Bessing sharing a relaxed conversation over tea at home, based on their photographs."/><figcaption>Personal attention, at every stage.</figcaption></figure>
+      </div>
+      <ServiceCards services={financialServices}/>
+    </div></section>
+
+    <section className="landing-people container">
+      <div className="people-heading" data-reveal><p className="eyebrow">THE PEOPLE BEHIND THE PERSPECTIVE</p><h2>Personal attention.<br/>Professional depth.</h2><div className="founder-signature"><p>James Bessing <span>Founder</span></p><p>Lailani Bessing <span>Co-Founder</span></p></div><a className="text-link" href="/about-us">Meet the people behind Jimlan <Arrow/></a></div>
+      <div className="people-copy" data-reveal><p>{text(5)}</p><p>{text(7)}</p></div>
+    </section>
+
+    <section className="landing-difference container" data-reveal><p className="eyebrow">OUR COMMITMENT TO YOU</p><h2>{text(13)}</h2><div className="landing-principles">{[14,15,16,17].map(n=><p key={n}><span aria-hidden="true">✦</span>{text(n)}</p>)}</div></section>
+
+    <section className="landing-close" aria-labelledby="closing-title">
+      <div className="closing-image"><img className="parallax-image" src="/images/waterfront-editorial-v1.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Illustrative Buffalo waterfront skyline at blue hour."/></div>
+      <div className="container closing-content" data-reveal><p className="eyebrow">LET’S START WITH YOUR GOALS</p><h2 id="closing-title">Your Goals.<br/>Our Expertise.<br/><span>Shared Success.</span></h2><Cta/></div>
+      <p className="closing-location">BUFFALO, NEW YORK</p>
+    </section>
+    <p className="imagery-note">The banner and both service division images are AI-generated scenes based on photographs of Jimlan founders James and Lailani Bessing. Other images illustrate our service themes.</p>
+  </div>;
 }

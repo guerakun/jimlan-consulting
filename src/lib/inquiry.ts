@@ -1,7 +1,7 @@
 export const services = [
   {value:'business-consulting',label:'Business Consulting',workflow:'business'},
   {value:'data-analytics',label:'Data Analytics',workflow:'business'},
-  {value:'financial-insurance',label:'Financial & Insurance Services',workflow:'financial'},
+  {value:'insurance',label:'Insurance Services',workflow:'financial'},
   {value:'medicare',label:'Medicare',workflow:'medicare'},
   {value:'other',label:'Other',workflow:'general'},
 ] as const;
@@ -10,7 +10,8 @@ export type Errors = Partial<Record<keyof Inquiry,string>>;
 export const emptyInquiry:Inquiry = {fullName:'',organization:'',email:'',phone:'',service:'',message:''};
 export function queryIntent(search:string) {
   const p=new URLSearchParams(search), values=p.getAll('service');
-  return {service:values.length===1&&services.some(s=>s.value===values[0])?values[0]:'',consultation:p.getAll('intent').length===1&&p.get('intent')==='consultation'};
+  const selected=values[0]==='financial-insurance'?'insurance':values[0];
+  return {service:values.length===1&&services.some(s=>s.value===selected)?selected:'',consultation:p.getAll('intent').length===1&&p.get('intent')==='consultation'};
 }
 export function validateInquiry(v:Inquiry):Errors {
   const errors:Errors={};
