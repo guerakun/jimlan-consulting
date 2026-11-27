@@ -45,6 +45,7 @@
 .footer-grid nav a{min-height:44px}
 .footer-grid>*{min-width:0}
 /* Shared inner-page reading improvements, without changing their architecture. */
+.founder-portrait{display:block;width:100%;max-width:400px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;margin:0 auto 28px;border-radius:6px}
 .article-copy,.about-description,.mission-grid p,.founder p,.network-section p{font-size:var(--reading-card);line-height:1.65}
 .service-list li,.founder .service-list li{font-size:var(--reading-card);line-height:1.6}
 .article-aside nav a{font-size:var(--reading-control);line-height:1.5}
