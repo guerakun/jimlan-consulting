@@ -36,6 +36,8 @@ The included GitHub Actions workflow checks the code using synthetic content; it
 
 ## Routes
 
+Insurance Services and Medicare are temporarily off. Set `showInsurance` to `true` in `src/content/site-features.json` and rebuild to restore both pages, their navigation and inquiry options, and the original copy. With the setting off, the build produces seven pages plus the 404 page.
+
 `/`, `/about-us`, `/business-consulting`, `/industry-experience`, `/data-analytics`, `/insurance-services`, `/medicare`, `/why-jimlan`, `/contact`.
 
 The division is now Insurance Services. `/financial-insurance` remains a compatibility page with the new canonical URL. Contact links use `service=insurance`; the old service value remains accepted for existing links. The private manuscripts and SEO inputs must include the November 27, 2026 insurance-only copy revisions to reproduce the current local preview.

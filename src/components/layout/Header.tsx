@@ -1,3 +1,4 @@
+import { showInsurance } from '../../content/site-features.json';
 import { useRef } from 'react';
 import { routes } from '../../app/routes';
 import { Arrow } from '../ui/Arrow';
@@ -18,12 +19,12 @@ export function Header({path}: {path:string}) {
     <nav className="desktop-nav" aria-label="Main navigation" onKeyDown={closeMenus}>
       {link('home')}{link('about-us')}
       <div className="nav-group">{link('business-consulting')}<details><summary aria-label="More Business Consulting pages"><MenuChevron/></summary><div className="nav-dropdown">{link('industry-experience')}{link('data-analytics')}</div></details></div>
-      <div className="nav-group">{link('financial-insurance')}<details><summary aria-label="More Insurance pages"><MenuChevron/></summary><div className="nav-dropdown">{link('medicare')}</div></details></div>
+      {showInsurance && <div className="nav-group">{link('financial-insurance')}<details><summary aria-label="More Insurance pages"><MenuChevron/></summary><div className="nav-dropdown">{link('medicare')}</div></details></div>}
       {link('why-jimlan')}<a href="/contact" className="header-contact" aria-current={path==='/contact'?'page':undefined}>Contact Us <Arrow diagonal/></a>
     </nav>
     <button className="menu-toggle" onClick={()=>dialog.current?.showModal()} aria-label="Open navigation menu"><span/> <span/></button>
   </div></header>
   <dialog ref={dialog} className="mobile-dialog" aria-label="Navigation menu"><div className="mobile-menu-head"><Wordmark/><button className="close-menu" onClick={()=>dialog.current?.close()} aria-label="Close navigation menu">×</button></div>
   <nav aria-label="Mobile navigation">{routes.map(r=><a key={r.id} href={r.path} className={['industry-experience','data-analytics','medicare'].includes(r.id)?'nested-link':''} aria-current={path===r.path?'page':undefined}>{r.label}<Arrow/></a>)}</nav>
-  <p className="small">One group. Two specialized divisions.</p></dialog></>;
+  <p className="small">{showInsurance ? 'One group. Two specialized divisions.' : 'Business consulting and data analytics.'}</p></dialog></>;
 }

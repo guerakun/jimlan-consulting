@@ -1,10 +1,12 @@
-export const services = [
+import { showInsurance } from '../content/site-features.json';
+const allServices = [
   {value:'business-consulting',label:'Business Consulting',workflow:'business'},
   {value:'data-analytics',label:'Data Analytics',workflow:'business'},
   {value:'insurance',label:'Insurance Services',workflow:'financial'},
   {value:'medicare',label:'Medicare',workflow:'medicare'},
   {value:'other',label:'Other',workflow:'general'},
 ] as const;
+export const services = allServices.filter(service => showInsurance || (service.workflow !== 'financial' && service.workflow !== 'medicare'));
 export type Inquiry = { fullName:string; organization:string; email:string; phone:string; service:string; message:string };
 export type Errors = Partial<Record<keyof Inquiry,string>>;
 export const emptyInquiry:Inquiry = {fullName:'',organization:'',email:'',phone:'',service:'',message:''};

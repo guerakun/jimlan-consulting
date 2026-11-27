@@ -5,6 +5,7 @@ const mode = process.env.JIMLAN_BUILD_MODE || 'private-review';
 if (!['private-review', 'public'].includes(mode)) throw new Error('Unknown build mode');
 const source = process.env.JIMLAN_CONTENT_DIR || (fs.existsSync('site-review-source') ? 'site-review-source' : '../jimlan-website-documentation');
 const fixture = process.env.JIMLAN_USE_FIXTURE === '1';
+const { showInsurance } = JSON.parse(fs.readFileSync('src/content/site-features.json','utf8'));
 if (fixture && mode === 'public') throw new Error('Fixture content cannot be published');
 let pages = {}, footer = [], inputs = '';
 if (fixture) {
@@ -36,6 +37,38 @@ if (mode === 'public') {
 }
 const origin = process.env.JIMLAN_SITE_ORIGIN || 'https://jimlan-consulting-group.guerakun.chatgpt.site';
 if (!/^https:\/\/[a-z0-9.-]+$/.test(origin)) throw new Error('Invalid site origin');
+if (fixture) pages['financial-insurance'].route = '/insurance-services';
+if (!showInsurance) {
+  delete pages['financial-insurance'];
+  delete pages.medicare;
+  // Keep manuscript block positions stable for the page templates.
+  const replacements = {
+    'home-03': 'Your Partner in Business Growth and Operational Excellence',
+    'home-05': 'We bring together seasoned professionals with extensive expertise in pharmaceutical and healthcare industries, sales and business development, supply chain management, industrial operations, and data analytics.',
+    'home-07': 'Whether you want to grow your business, improve operational performance, or turn data into meaningful insight, our approach begins by listening. We take time to understand your priorities before recommending next steps.',
+    'home-08': 'Business Consulting',
+    'home-11': '', 'home-12': '',
+    'home-19': '[Explore Business Services] • [Schedule a Consultation]',
+    'about-us-07': 'To empower businesses with professional expertise and practical solutions that support sustainable growth, operational excellence, and informed decisions.',
+    'about-us-13': '',
+    'about-us-15': 'He has built strong, long-standing professional relationships through consultative selling, deep knowledge of healthcare markets, and a customer-focused approach.',
+    'about-us-20': '', 'about-us-21': '', 'about-us-24': '', 'about-us-27': '', 'about-us-33': '',
+    'why-jimlan-08': 'Capabilities that span commercial growth, operations, and analytics.',
+    'contact-03': 'Whether you need support with business development, supply chain and operations, or data analytics, we welcome the opportunity to discuss your needs.',
+    'contact-07': 'Consultations: By appointment. Business consulting may be offered in person or remotely depending on the engagement.',
+    'contact-13': 'Service of Interest: Business Consulting / Data Analytics / Other',
+  };
+  for (const page of Object.values(pages)) {
+    page.blocks = page.blocks.map(block => ({...block, text: replacements[block.id] ?? block.text}));
+  }
+  if (!fixture) {
+    pages.home.title = 'Jimlan Consulting Group — Business Consulting';
+    pages.home.description = 'Explore Jimlan Consulting Group’s business consulting and data analytics services from Buffalo, New York.';
+    pages['about-us'].description = 'Meet founders James and Lailani Bessing and learn about Jimlan’s multidisciplinary approach to business consulting.';
+    pages.contact.description = 'Contact Jimlan Consulting Group in Buffalo, New York to discuss business consulting or data analytics.';
+    footer = footer.map(line => line.split(' • ').filter(item => !/insurance|medicare/i.test(item)).join(' • '));
+  }
+}
 fs.mkdirSync('src/content/generated',{recursive:true});
 fs.writeFileSync('src/content/generated/site.json',JSON.stringify({mode,pages,footer,contentHash,origin},null,2));
 console.log(`Prepared ${Object.keys(pages).length} pages for protected ${mode}; forms do not send.`);

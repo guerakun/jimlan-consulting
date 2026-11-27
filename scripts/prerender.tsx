@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { renderToString } from 'react-dom/server';
 import { App, content } from '../src/app/App';
+import { showInsurance } from '../src/content/site-features.json';
 import { routes } from '../src/app/routes';
 const template=fs.readFileSync('dist/index.html','utf8');
 const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
@@ -17,7 +18,9 @@ for (const route of [...routes,{id:'not-found',path:'/404',label:'Page not found
 }
 fs.writeFileSync('dist/robots.txt','User-agent: *\nDisallow: /\n');
 // Old bookmarks retain the reviewed insurance page; canonical and navigation use the new URL.
-fs.mkdirSync('dist/financial-insurance',{recursive:true});
-fs.copyFileSync('dist/insurance-services/index.html','dist/financial-insurance/index.html');
+if (showInsurance) {
+  fs.mkdirSync('dist/financial-insurance',{recursive:true});
+  fs.copyFileSync('dist/insurance-services/index.html','dist/financial-insurance/index.html');
+}
 fs.writeFileSync('dist/_headers','/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
-console.log('Prerendered all nine pages and 404. Private review is unindexed.');
+console.log(`Prerendered ${routes.length} pages and 404. Private review is unindexed.`);

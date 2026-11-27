@@ -1,3 +1,4 @@
+import { showInsurance } from '../content/site-features.json';
 import { useEffect, useRef } from 'react';
 import type { Page } from '../content/types';
 import { Cta } from '../components/ui/Cta';
@@ -63,10 +64,10 @@ export function HomePage({page}: {page:Page}) {
       <p className="photo-credit">AI-generated portrait · Jimlan founders</p>
     </section>
 
-    <nav className="division-bridge container" aria-label="Our two service divisions">
+    {showInsurance && <nav className="division-bridge container" aria-label="Our two service divisions">
       <a href="#business"><span><small>FOR YOUR BUSINESS</small><strong>Business Consulting</strong></span><Arrow diagonal/></a>
       <a href="#insurance"><span><small>FOR YOUR LIFE & FUTURE</small><strong>Insurance Services</strong></span><Arrow diagonal/></a>
-    </nav>
+    </nav>}
 
     <section className="landing-introduction container" data-reveal>
       <p className="eyebrow">ONE GROUP. DIVERSE EXPERTISE.</p>
@@ -88,13 +89,13 @@ export function HomePage({page}: {page:Page}) {
       </div>
     </section>
 
-    <section className="financial-section" id="insurance" aria-labelledby="financial-title"><span id="financial" aria-hidden="true"/><div className="container">
+    {showInsurance && <section className="financial-section" id="insurance" aria-labelledby="financial-title"><span id="financial" aria-hidden="true"/><div className="container">
       <div className="editorial-row financial-row">
         <div className="editorial-copy" data-reveal><p className="eyebrow">INSURANCE SERVICES</p><h2 id="financial-title">Your life.<br/>Your priorities.<br/><span>Your next chapter.</span></h2><p>{text(12)}</p></div>
         <figure className="editorial-photo family-photo" data-reveal><img className="parallax-image" src="/images/jimlan-founders-financial-insurance-v1.png" width="1122" height="1402" loading="lazy" decoding="async" alt="AI-generated scene of founders James and Lailani Bessing sharing a relaxed conversation over tea at home, based on their photographs."/><figcaption>Personal attention, at every stage.</figcaption></figure>
       </div>
       <ServiceCards services={financialServices}/>
-    </div></section>
+    </div></section>}
 
     <section className="landing-people container">
       <div className="people-heading" data-reveal><p className="eyebrow">THE PEOPLE BEHIND THE PERSPECTIVE</p><h2>Personal attention.<br/>Professional depth.</h2><div className="founder-signature"><p>James Bessing <span>Founder</span></p><p>Lailani Bessing <span>Co-Founder</span></p></div><a className="text-link" href="/about-us">Meet the people behind Jimlan <Arrow/></a></div>
@@ -108,6 +109,6 @@ export function HomePage({page}: {page:Page}) {
       <div className="container closing-content" data-reveal><p className="eyebrow">LET’S START WITH YOUR GOALS</p><h2 id="closing-title">Your Goals.<br/>Our Expertise.<br/><span>Shared Success.</span></h2><Cta/></div>
       <p className="closing-location">BUFFALO, NEW YORK</p>
     </section>
-    <p className="imagery-note">The banner and both service division images are AI-generated scenes based on photographs of Jimlan founders James and Lailani Bessing. Other images illustrate our service themes.</p>
+    <p className="imagery-note">{showInsurance ? 'The banner and both service division images' : 'The banner and Business Consulting image'} are AI-generated scenes based on photographs of Jimlan founders James and Lailani Bessing. Other images illustrate our service themes.</p>
   </div>;
 }

@@ -1,5 +1,6 @@
+import { showInsurance } from '../content/site-features.json';
 import type { PageId } from '../content/types';
-export const routes: { id: PageId; path: string; label: string; division: 'brand' | 'business' | 'financial' }[] = [
+const allRoutes: { id: PageId; path: string; label: string; division: 'brand' | 'business' | 'financial' }[] = [
   { id: 'home', path: '/', label: 'Home', division: 'brand' },
   { id: 'about-us', path: '/about-us', label: 'About Us', division: 'brand' },
   { id: 'business-consulting', path: '/business-consulting', label: 'Business Consulting', division: 'business' },
@@ -10,6 +11,7 @@ export const routes: { id: PageId; path: string; label: string; division: 'brand
   { id: 'why-jimlan', path: '/why-jimlan', label: 'Why Jimlan', division: 'brand' },
   { id: 'contact', path: '/contact', label: 'Contact Us', division: 'brand' },
 ];
+export const routes = allRoutes.filter(route => showInsurance || route.division !== 'financial');
 export const routeFor = (pathname: string) => {
   const normalized=pathname.replace(/\/+$/, '') || '/';
   return routes.find(r => r.path === (normalized==='/financial-insurance'?'/insurance-services':normalized));
