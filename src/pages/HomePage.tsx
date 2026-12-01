@@ -1,6 +1,7 @@
 import { showInsurance } from '../content/site-features.json';
 import { useEffect, useRef } from 'react';
 import type { Page } from '../content/types';
+import { HomeTestimonials } from '../components/content/HomeTestimonials';
 import { Cta } from '../components/ui/Cta';
 import { Arrow } from '../components/ui/Arrow';
 
@@ -103,6 +104,8 @@ export function HomePage({page}: {page:Page}) {
     </section>
 
     <section className="landing-difference container" data-reveal><p className="eyebrow">OUR COMMITMENT TO YOU</p><h2>{text(13)}</h2><div className="landing-principles">{[14,15,16,17].map(n=><p key={n}><span aria-hidden="true">✦</span>{text(n)}</p>)}</div></section>
+
+    <HomeTestimonials/>
 
     <section className="landing-close" aria-labelledby="closing-title">
       <div className="closing-image"><img className="parallax-image" src="/images/waterfront-editorial-v1.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Illustrative Buffalo waterfront skyline at blue hour."/></div>
