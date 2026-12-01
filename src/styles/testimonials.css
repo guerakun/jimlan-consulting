@@ -19,20 +19,15 @@
   gap: .5rem;
 }
 
-.testimonial-controls button {
-  min-height: 2.75rem;
-  color: var(--navy);
-  background: transparent;
-  font-size: .875rem;
-  font-weight: 650;
-}
-
 .testimonial-arrow {
   display: grid;
   width: 2.75rem;
+  height: 2.75rem;
   place-items: center;
+  color: var(--navy);
+  background: transparent;
   border: 1px solid #a98d5f;
-  border-radius: 50%;
+  border-radius: .375rem;
 }
 
 .testimonial-arrow:hover {
@@ -43,17 +38,6 @@
 
 .testimonial-previous svg {
   transform: rotate(180deg);
-}
-
-.testimonial-playback {
-  padding: .25rem .5rem;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: .24em;
-}
-
-.testimonial-playback:hover {
-  color: var(--gold-dark);
 }
 
 .testimonial-window {
@@ -67,7 +51,7 @@
   --testimonial-entry: .75rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  width: min(70%, 55rem);
+  width: min(70%, 56rem);
   margin-inline: auto;
 }
 
@@ -78,11 +62,11 @@
 .testimonial-card {
   display: grid;
   grid-area: 1 / 1;
-  grid-template-columns: clamp(5rem, 10vw, 7.5rem) minmax(0, 1fr);
+  grid-template-columns: clamp(4.75rem, 10vw, 8rem) minmax(0, 1fr);
   grid-template-areas:
     'portrait quote'
-    'portrait attribution';
-  align-content: center;
+    '. attribution';
+  align-content: start;
   gap: 1rem clamp(1rem, 3vw, 2rem);
   margin: 0;
   padding: clamp(1.5rem, 3.5vw, 3rem);
@@ -146,6 +130,10 @@
 
 .testimonial-card figcaption {
   grid-area: attribution;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: .75rem 1rem;
   padding-top: .875rem;
   border-top: 1px solid #dfd7ca;
   line-height: 1.45;
@@ -169,6 +157,46 @@
   font-weight: 650;
 }
 
+.testimonial-wordmark {
+  display: grid;
+  justify-items: start;
+  gap: .2rem;
+  color: #625f58;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.testimonial-wordmark-name {
+  font-size: clamp(1rem, 2.1vw, 1.625rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+
+.testimonial-wordmark-descriptor {
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.testimonial-wordmark[data-company="Veyrspan"] .testimonial-wordmark-name {
+  font-style: italic;
+}
+
+.testimonial-wordmark[data-company="Ternhollow"] {
+  padding-block: .25rem;
+  border-block: 1px solid currentColor;
+}
+
+.testimonial-wordmark[data-company="Clearfen"] .testimonial-wordmark-name {
+  font-family: Georgia, serif;
+  text-transform: none;
+}
+
+.testimonial-wordmark[data-company="Wrenfield"] .testimonial-wordmark-descriptor {
+  padding-inline-start: .35rem;
+  border-inline-start: 2px solid #a98d5f;
+}
+
 .testimonial-announcement {
   position: absolute;
   width: 1px;
@@ -189,18 +217,24 @@
   }
 }
 
-@media (max-width: 650px) {
+@media (max-width: 900px) {
   .testimonial-cards {
     width: calc(100% - 2rem);
   }
+}
 
+@media (max-width: 550px) {
   .testimonial-card {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'portrait' 'quote' 'attribution';
+    grid-template-columns: clamp(2.75rem, 15vw, 4.5rem) minmax(0, 1fr);
+    grid-template-areas:
+      'portrait quote'
+      'attribution attribution';
     gap: .75rem;
+    padding: clamp(.875rem, 4vw, 1.5rem);
   }
 
-  .testimonial-portrait {
-    width: 4.5rem;
+  .testimonial-quote-mark {
+    height: 1.5rem;
+    font-size: 2.5rem;
   }
 }
