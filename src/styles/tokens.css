@@ -1,1 +1,51 @@
-:root{--navy:#142d4e;--gold:#c2923d;--gold-dark:#805b19;--soft:#f4f6f8;--text:#243447;--muted:#526273;--border:#d5dce4;--error:#b42318;--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope-variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --navy: #142d4e;
+  --gold: #c2923d;
+  --gold-dark: #805b19;
+  --gold-light: #e4c28a;
+  --paper: #faf9f6;
+  --cream: #f0eee7;
+  --soft: #f4f6f8;
+  --text: #243447;
+  --muted: #526273;
+  --border: #d5dce4;
+  --error: #b42318;
+  --font: Manrope, ui-sans-serif, system-ui, sans-serif;
+  --motion: cubic-bezier(.22, 1, .36, 1);
+
+  --heading-1: 600 3.75rem/1 var(--font);
+  --heading-2: 600 3rem/1 var(--font);
+  --heading-3: 600 2.25rem/2.5rem var(--font);
+  --heading-4: 600 1.875rem/2.25rem var(--font);
+  --heading-5: 600 1.5rem/2rem var(--font);
+  --heading-6: 600 1.25rem/1.75rem var(--font);
+  --title-3: 500 1rem/1.5rem var(--font);
+  --body-3: 400 1rem/1.5rem var(--font);
+  --body-7: 400 1.125rem/1.75rem var(--font);
+  --body-8: 400 1.25rem/1.75rem var(--font);
+  --button-md: 600 1rem/1.5rem var(--font);
+  --button-sm: 600 .875rem/1.25rem var(--font);
+  --caption-2: 400 .875rem/1.25rem var(--font);
+  --caption-3: 600 .75rem/1rem var(--font);
+
+  --space-50: .25rem;
+  --space-75: .5rem;
+  --space-100: .75rem;
+  --space-200: 1rem;
+  --space-300: 1.5rem;
+  --space-400: 2rem;
+  --space-500: 2.5rem;
+  --space-600: 3rem;
+  --space-700: 4rem;
+  --space-800: 5rem;
+  --space-900: 6rem;
+  --gutter: var(--space-600);
+}
