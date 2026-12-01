@@ -6,7 +6,11 @@ function MenuChevron() {
   return <svg className="menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>;
 }
 export function Wordmark() {
-  return <a href="/" className="wordmark" aria-label="Jimlan Consulting Group, Home"><span>JIMLAN<span className="wordmark-dot">.</span></span><small>CONSULTING GROUP</small></a>;
+  return (
+    <a href="/" className="wordmark" aria-label="Jimlan Consulting Group, Home">
+      <img src="/images/jimlan-logo.jpeg" width="1206" height="362" alt="" />
+    </a>
+  );
 }
 export function Header({path}: {path:string}) {
   const dialog = useRef<HTMLDialogElement>(null);

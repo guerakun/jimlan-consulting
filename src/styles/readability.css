@@ -11,8 +11,6 @@
 .nav-group summary{height:44px;line-height:1}
 .menu-chevron{display:block;transition:transform .15s}
 .nav-group details[open] .menu-chevron{transform:rotate(180deg)}
-.wordmark{flex-shrink:0}
-.wordmark small{font-size:.625rem;letter-spacing:.2em}
 .nav-dropdown{min-width:280px}
 .nav-dropdown a{font-size:var(--reading-control);white-space:normal}
 .mobile-dialog nav a{font-size:1.25rem;line-height:1.5}
